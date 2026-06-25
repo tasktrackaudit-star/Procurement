@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Procurement Edge Checklist - MK Mittal Advisory</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#1A2B4A;--maroon:#8B1A1A;--slate:#F4F7FB;--lgray:#E2E8F0;--mid:#6B7A8D;--black:#0D0D0D;--white:#FFFFFF;--accent:#C3D9F8;--green:#1A6B3A;--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',Helvetica,sans-serif;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--sans);background:var(--slate);color:var(--black);min-height:100vh;-webkit-font-smoothing:antialiased;}
+  .topbar{background:var(--navy);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+  .topbar-brand{display:flex;align-items:center;gap:12px;}
+  .topbar-accent{width:4px;height:28px;background:var(--maroon);border-radius:2px;}
+  .topbar-name{font-family:var(--serif);font-size:16px;color:var(--white);}
+  .topbar-tag{font-size:11px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;}
+  .topbar-badge{font-size:11px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(195,217,248,.3);padding:4px 10px;border-radius:20px;}
+  .main{max-width:680px;margin:0 auto;padding:48px 24px 80px;}
+  .screen{display:none;} .screen.active{display:block;animation:fadeUp .3s ease;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+  .eyebrow{font-size:11px;font-weight:600;color:var(--maroon);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .eyebrow::before{content:'';display:block;width:22px;height:2px;background:var(--maroon);}
+  .hero-title{font-family:var(--serif);font-size:clamp(28px,5vw,42px);color:var(--navy);line-height:1.15;margin-bottom:16px;}
+  .hero-title em{color:var(--maroon);font-style:italic;}
+  .hero-desc{font-size:15px;line-height:1.7;color:var(--mid);margin-bottom:28px;}
+  .truth-box{background:var(--white);border:1px solid var(--lgray);border-left:4px solid var(--maroon);border-radius:4px;padding:20px 22px;margin-bottom:28px;}
+  .truth-label{font-size:11px;font-weight:700;color:var(--maroon);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;}
+  .truth-item{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--black);line-height:1.6;margin-bottom:8px;}
+  .truth-item:last-child{margin-bottom:0;}
+  .truth-dot{width:6px;height:6px;background:var(--maroon);border-radius:50%;flex-shrink:0;margin-top:7px;}
+  .meta-row{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--mid);margin-bottom:32px;}
+  .meta-row span{display:flex;align-items:center;gap:5px;}
+  .meta-row span::before{content:'';display:block;width:5px;height:5px;background:var(--maroon);border-radius:50%;}
+  .page-eyebrow{font-size:11px;font-weight:600;color:var(--maroon);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .page-eyebrow::before{content:'';display:block;width:20px;height:2px;background:var(--maroon);}
+  .page-title{font-family:var(--serif);font-size:28px;color:var(--navy);margin-bottom:8px;}
+  .page-note{font-size:14px;color:var(--mid);font-style:italic;margin-bottom:24px;line-height:1.6;}
+  .form-card{background:var(--white);border:1px solid var(--lgray);border-top:4px solid var(--maroon);border-radius:4px;padding:28px;margin-bottom:20px;}
+  .req-note{font-size:12px;color:var(--mid);margin-bottom:18px;}
+  .req-note span{color:var(--maroon);font-weight:700;}
+  .field{margin-bottom:18px;} .field:last-child{margin-bottom:0;}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:7px;}
+  .field label .req{color:var(--maroon);margin-left:2px;}
+  .field input{width:100%;padding:11px 14px;font-family:var(--sans);font-size:15px;color:var(--black);background:var(--white);border:1.5px solid var(--lgray);border-radius:4px;outline:none;transition:border-color .2s;}
+  .field input:focus{border-color:var(--navy);}
+  .field input.err{border-color:var(--maroon);}
+  .field-hint{font-size:11px;color:var(--mid);margin-top:4px;}
+  .phone-wrap{position:relative;}
+  .phone-counter{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--mid);pointer-events:none;}
+  .err-msg{font-size:12px;color:var(--maroon);margin-top:4px;display:none;}
+  .err-msg.show{display:block;}
+  .sticky-progress{position:sticky;top:56px;z-index:50;background:var(--navy);padding:8px 20px;display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(255,255,255,.08);}
+  .sp-label{font-size:12px;color:var(--accent);white-space:nowrap;}
+  .sp-bar{flex:1;height:4px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden;}
+  .sp-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .3s;}
+  .sp-count{font-size:12px;font-weight:600;color:var(--white);white-space:nowrap;}
+  .q-body{padding-top:24px;}
+  .q-block{background:var(--white);border:1px solid var(--lgray);border-radius:4px;margin-bottom:12px;overflow:hidden;}
+  .q-head{display:flex;align-items:stretch;border-bottom:1px solid var(--lgray);}
+  .q-num-col{width:48px;flex-shrink:0;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:22px;color:var(--white);}
+  .q-text-col{flex:1;padding:16px 18px;}
+  .q-text{font-size:15px;font-weight:500;color:var(--navy);line-height:1.5;}
+  .q-hint{font-size:12px;color:var(--mid);font-style:italic;margin-top:6px;}
+  .q-options{display:flex;flex-direction:column;}
+  .q-opt{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;cursor:pointer;border-bottom:1px solid var(--lgray);transition:background .15s;user-select:none;}
+  .q-opt:last-child{border-bottom:none;}
+  .q-opt:hover{background:var(--slate);}
+  .q-opt.selected{background:rgba(26,43,74,.04);border-left:3px solid var(--navy);}
+  .q-opt.selected .q-radio{background:var(--navy);border-color:var(--navy);}
+  .q-opt.selected .q-radio-dot{opacity:1;}
+  .q-radio{width:18px;height:18px;flex-shrink:0;border:2px solid var(--lgray);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:2px;transition:all .15s;}
+  .q-radio-dot{width:7px;height:7px;border-radius:50%;background:var(--white);opacity:0;transition:opacity .15s;}
+  .q-opt-body{flex:1;}
+  .q-opt-label{font-size:14px;color:var(--black);line-height:1.5;}
+  .q-opt.selected .q-opt-label{color:var(--navy);font-weight:500;}
+  .rep-header{background:var(--navy);border-radius:4px;padding:28px;margin-bottom:24px;}
+  .rep-label{font-size:12px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;}
+  .rep-title{font-family:var(--serif);font-size:26px;color:var(--white);margin-bottom:18px;line-height:1.2;}
+  .rep-stats{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px;}
+  .rep-stat{flex:1;min-width:80px;}
+  .rep-stat-num{font-family:var(--serif);font-size:36px;line-height:1;color:var(--white);}
+  .rep-stat-den{font-size:14px;color:var(--accent);}
+  .rep-stat-lbl{font-size:10px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-top:3px;}
+  .rep-level{font-size:18px;font-weight:600;color:var(--white);}
+  .rep-bar-track{height:5px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;margin-top:16px;}
+  .rep-bar-fill{height:100%;border-radius:3px;transition:width 1s cubic-bezier(.4,0,.2,1);}
+  .bar-green{background:#2ecc71;} .bar-amber{background:#f39c12;} .bar-red{background:#e74c3c;}
+  .section-title{font-size:11px;font-weight:700;color:var(--mid);letter-spacing:.08em;text-transform:uppercase;margin:24px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--lgray);}
+  .assessment-box{background:var(--white);border:1px solid var(--lgray);border-left:4px solid var(--navy);border-radius:4px;padding:22px;margin-bottom:20px;}
+  .assessment-box p{font-size:14px;line-height:1.8;color:var(--black);}
+  .gap-item{background:var(--white);border:1px solid var(--lgray);border-left:4px solid var(--maroon);border-radius:4px;padding:16px 18px;margin-bottom:8px;}
+  .gap-q{font-size:10px;font-weight:700;color:var(--maroon);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;}
+  .gap-text{font-size:14px;color:var(--black);margin-bottom:6px;font-weight:500;line-height:1.5;}
+  .gap-impl{font-size:12px;color:var(--mid);line-height:1.6;font-style:italic;}
+  .rec-card{background:var(--white);border:1px solid var(--lgray);border-left:4px solid var(--navy);border-radius:4px;padding:16px 18px;margin-bottom:8px;}
+  .rec-num{font-size:10px;font-weight:700;color:var(--mid);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;}
+  .rec-text{font-size:14px;color:var(--black);line-height:1.7;}
+  .cta-box{background:var(--maroon);border-radius:4px;padding:24px;margin-top:28px;text-align:center;}
+  .cta-box-title{font-family:var(--serif);font-size:20px;color:var(--white);margin-bottom:8px;}
+  .cta-box-desc{font-size:13px;color:rgba(255,255,255,.8);margin-bottom:16px;line-height:1.6;}
+  .cta-email{font-size:14px;font-weight:600;color:var(--white);background:rgba(255,255,255,.15);padding:10px 20px;border-radius:4px;display:inline-block;letter-spacing:.04em;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;font-family:var(--sans);font-size:14px;font-weight:600;border:none;border-radius:4px;cursor:pointer;transition:all .2s;}
+  .btn-primary{background:var(--navy);color:var(--white);}
+  .btn-primary:hover{background:#243d68;}
+  .btn-primary:active{transform:scale(.98);}
+  .btn-lg{padding:15px 34px;font-size:15px;}
+  .btn-icon::after{content:'\2192';}
+  .btn-full{width:100%;justify-content:center;}
+  .btn-row{display:flex;align-items:center;justify-content:space-between;margin-top:28px;padding-top:22px;border-top:1px solid var(--lgray);}
+  .btn-back{background:none;border:none;font-family:var(--sans);font-size:14px;color:var(--mid);cursor:pointer;display:flex;align-items:center;gap:5px;padding:0;}
+  .btn-back:hover{color:var(--navy);}
+  .btn-back::before{content:'\2190';}
+  .footer{text-align:center;padding:16px;font-size:12px;color:var(--mid);border-top:1px solid var(--lgray);margin-top:48px;}
+  .footer strong{color:var(--navy);}
+  .submit-banner{display:none;align-items:center;gap:10px;padding:12px 16px;border-radius:4px;font-size:13px;margin-bottom:16px;}
+  .submit-banner.submitting{display:flex;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E40AF;}
+  .submit-banner.success{display:flex;background:#F0FDF4;border:1px solid #BBF7D0;color:#166534;}
+  .submit-banner.error{display:flex;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;}
+  .submit-spinner{width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+    @media(max-width:600px){.main{padding:32px 16px 60px;}.topbar{padding:12px 16px;}}
+
+  /* Settings panel */
+  .settings-btn{position:fixed;bottom:18px;right:18px;width:36px;height:36px;background:var(--navy);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:200;opacity:.55;transition:opacity .2s;}
+  .settings-btn:hover{opacity:1;}
+  .settings-btn svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .settings-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:300;align-items:center;justify-content:center;}
+  .settings-overlay.open{display:flex;}
+  .settings-panel{background:var(--white);border-radius:6px;padding:28px;width:min(480px,92vw);box-shadow:0 8px 32px rgba(0,0,0,.18);}
+  .settings-title{font-family:var(--serif);font-size:20px;color:var(--navy);margin-bottom:6px;}
+  .settings-desc{font-size:13px;color:var(--mid);margin-bottom:20px;line-height:1.6;}
+  .settings-label{font-size:12px;font-weight:600;color:var(--navy);margin-bottom:6px;display:block;}
+  .settings-input{width:100%;padding:10px 13px;font-family:var(--sans);font-size:13px;color:var(--black);border:1.5px solid var(--lgray);border-radius:4px;outline:none;}
+  .settings-input:focus{border-color:var(--navy);}
+  .settings-hint{font-size:11px;color:var(--mid);margin-top:5px;line-height:1.5;}
+  .settings-actions{display:flex;gap:10px;margin-top:18px;justify-content:flex-end;}
+  .settings-save{background:var(--navy);color:#fff;border:none;padding:9px 22px;border-radius:4px;font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;}
+  .settings-save:hover{background:#243d68;}
+  .settings-cancel{background:none;border:1px solid var(--lgray);color:var(--mid);padding:9px 16px;border-radius:4px;font-family:var(--sans);font-size:13px;cursor:pointer;}
+  .settings-status{font-size:12px;margin-top:10px;min-height:16px;}
+  .settings-status.ok{color:#166534;} .settings-status.err{color:var(--maroon);}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-accent"></div>
+    <div>
+      <div class="topbar-name">MK Mittal Advisory</div>
+      <div class="topbar-tag">Risk Advisory &middot; Beyond Compliance. Towards Growth.</div>
+    </div>
+  </div>
+  <div class="topbar-badge">Procurement Checklist</div>
+</header>
+
+<main class="main">
+
+  <section class="screen active" id="screen-intro">
+    <div class="eyebrow">Free Diagnostic</div>
+    <h1 class="hero-title">Is Your Procurement Edge<br>Surviving <em>Your Growth?</em></h1>
+    <p class="hero-desc">D-Mart pays suppliers in 10 days. Everyone else pays in 60. That one decision gets them better terms from the same vendors. As you scale, the instincts that got you great deals either get built into your system or quietly disappear into a procurement manual nobody reads. Six questions to find out which is happening to you.</p>
+
+    <div class="truth-box">
+      <div class="truth-label">What this checklist actually uncovers</div>
+      <div class="truth-item"><div class="truth-dot"></div>Whether your vendors are quietly repricing you because your internal speed dropped</div>
+      <div class="truth-item"><div class="truth-dot"></div>Whether the person who leaves next takes your best vendor terms with them</div>
+      <div class="truth-item"><div class="truth-dot"></div>Whether your procurement manual accidentally killed the trades that used to save you money</div>
+      <div class="truth-item"><div class="truth-dot"></div>Whether your vendors are giving your competitors better terms right now</div>
+    </div>
+
+    <div class="meta-row">
+      <span>6 questions</span>
+      <span>5 minutes</span>
+      <span>Immediate results</span>
+      <span>Free</span>
+    </div>
+
+    <button class="btn btn-primary btn-lg btn-icon" onclick="goTo('lead')">Start Checklist</button>
+  </section>
+
+  <section class="screen" id="screen-lead">
+    <div class="page-eyebrow">Before we begin</div>
+    <h2 class="page-title">Where should we send your results?</h2>
+    <p class="page-note">Your personalised assessment will be ready in 5 minutes. We reach out only if the gaps warrant a conversation.</p>
+    <div class="form-card">
+      <div class="req-note"><span>*</span> All fields required</div>
+      <div class="field">
+        <label for="lName">Your name <span class="req">*</span></label>
+        <input type="text" id="lName" placeholder="Full name">
+        <div class="err-msg" id="lName-err">Please enter your name</div>
+      </div>
+      <div class="field">
+        <label for="lEmail">Email address <span class="req">*</span></label>
+        <input type="email" id="lEmail" placeholder="you@company.com">
+        <div class="field-hint">Results will be sent here</div>
+        <div class="err-msg" id="lEmail-err">Please enter a valid email address</div>
+      </div>
+      <div class="field">
+        <label for="lPhone">WhatsApp / Phone <span class="req">*</span></label>
+        <div class="phone-wrap">
+          <input type="tel" id="lPhone" placeholder="10-digit mobile number" maxlength="10" oninput="updateCounter()">
+          <span class="phone-counter" id="phoneCount">0/10</span>
+        </div>
+        <div class="err-msg" id="lPhone-err">Please enter a valid 10-digit number</div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="goTo('intro')">Back</button>
+      <button class="btn btn-primary btn-icon" onclick="validateLead()">Continue to Questions</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-questions">
+    <div class="sticky-progress">
+      <span class="sp-label">Progress</span>
+      <div class="sp-bar"><div class="sp-fill" id="sp-fill" style="width:0%"></div></div>
+      <span class="sp-count" id="sp-count">0 / 6</span>
+    </div>
+    <div class="q-body" id="q-body"></div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="goTo('lead')">Back</button>
+      <button class="btn btn-primary btn-icon" id="btn-result" onclick="buildAndShow()" style="opacity:.4;pointer-events:none;">See My Results</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-result">
+    <div class="submit-banner" id="submit-banner"><div class="submit-spinner" id="submit-spinner"></div><span id="submit-msg">Saving your results...</span></div>
+    <div id="result-content"></div>
+    <div style="margin-top:16px;">
+      <button class="btn btn-full" onclick="goTo('questions')" style="background:transparent;border:1px solid var(--lgray);color:var(--mid);justify-content:center;">&larr; Revisit My Answers</button>
+    </div>
+    <footer class="footer" style="margin-top:32px;">
+      <strong>MK Mittal Advisory</strong> &middot; Risk Advisory &middot; Beyond Compliance. Towards Growth.
+    </footer>
+  </section>
+
+
+<!-- Settings: Apps Script URL (admin only) -->
+<button class="settings-btn" onclick="openSettings()" title="Configure Google Sheets URL">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+</button>
+<div class="settings-overlay" id="settings-overlay">
+  <div class="settings-panel">
+    <div class="settings-title">Google Sheets Connection</div>
+    <div class="settings-desc">Paste your deployed Apps Script Web App URL below. This is saved in the browser and used to log each completed checklist response to your Google Sheet.</div>
+    <label class="settings-label" for="scriptUrl">Apps Script Web App URL</label>
+    <input class="settings-input" id="scriptUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" spellcheck="false" autocomplete="off">
+    <div class="settings-hint">Get this from your Apps Script project: Deploy &rarr; Manage deployments &rarr; Web App URL.</div>
+    <div class="settings-status" id="settings-status"></div>
+    <div class="settings-actions">
+      <button class="settings-cancel" onclick="closeSettings()">Cancel</button>
+      <button class="settings-save" onclick="saveSettings()">Save URL</button>
+    </div>
+  </div>
+</div>
+</main>
+
+<script>
+var APPS_SCRIPT_URL = localStorage.getItem('mkm_script_url') || '';
+
+var QUESTIONS = [
+  {
+    id: 1,
+    text: "Your vendor just gave your competitor better payment terms than you. You find out 3 months later. How?",
+    hint: "Think about your actual information channels. How would you realistically discover this?",
+    options: [
+      { label: "We would know within weeks. We actively benchmark terms against industry and have informal channels in the supplier ecosystem.", score: 3, gap: null, impl: null },
+      { label: "We might hear through the grapevine eventually, but we have no formal way to track this.", score: 2, gap: null, impl: null },
+      { label: "We probably would not find out unless the vendor told us or we lost an order on pricing.", score: 1, gap: "No competitive procurement intelligence", impl: "Your vendors negotiate with your competitors every week. They know exactly where your terms sit relative to the market. You do not. That asymmetry is costing you. The vendor has no reason to volunteer that your competitor gets 15 extra days of credit. You will only find out when you lose a deal you should have won." },
+      { label: "We assume our terms are competitive because we have been with this vendor for years.", score: 0, gap: "Loyalty mistaken for leverage", impl: "Long tenure with a vendor feels like an advantage. Often it is the opposite. The vendor knows you will not leave. Your competitor, who they are still trying to win, gets the aggressive offer. You get the renewal rate. Loyalty without benchmarking is a subsidy you are paying without realising it." }
+    ]
+  },
+  {
+    id: 2,
+    text: "Your best vendor calls at 4pm on a Friday with a one-time offer: 12% discount on a large lot, decision needed by Monday morning. What actually happens inside your company?",
+    hint: "Be honest about the real sequence, not the ideal one.",
+    options: [
+      { label: "Someone on our team has standing authority to commit. We evaluate over the weekend and respond Sunday night.", score: 3, gap: null, impl: null },
+      { label: "It reaches me or the CFO by Saturday. We can probably decide by Monday if we reach each other.", score: 2, gap: null, impl: null },
+      { label: "Nobody can commit without multiple sign-offs. We would ask for an extension. The vendor may or may not give it.", score: 1, gap: "Decision speed is slower than deal speed", impl: "The best procurement opportunities are time-sensitive by nature. Surplus stock, end-of-quarter pressure, cancelled orders from another buyer. If your approval process cannot match the speed of the opportunity, you are systematically excluded from the best deals. Your vendor stops calling with these offers because they know you cannot respond." },
+      { label: "This would not reach the right person over a weekend. We would miss it.", score: 0, gap: "No mechanism to capture time-sensitive deals", impl: "Every vendor has moments when they need to move stock fast. These are the highest-margin procurement opportunities available. If your organisation has no weekend or after-hours decision pathway, these opportunities go to your competitor who picks up the phone. You are paying full price for what someone else bought at a discount." }
+    ]
+  },
+  {
+    id: 3,
+    text: "You just hired a procurement head from a larger company. In their first 6 months, what happened to your vendor relationships?",
+    hint: "If you have not hired one yet, imagine what would happen.",
+    options: [
+      { label: "We briefed them on every vendor relationship, seasonal pattern, and creative trade before they started. Transition was smooth.", score: 3, gap: null, impl: null },
+      { label: "Some relationships transferred well. A couple of key vendors became noticeably less flexible.", score: 2, gap: null, impl: null },
+      { label: "They brought their own approach from their previous company. Some of our old vendor advantages quietly disappeared.", score: 1, gap: "Corporate playbook replacing founder playbook", impl: "A procurement head from a larger company brings frameworks designed for scale, not for relationship leverage. They default to RFQs, standardised terms, and vendor rotation. These are correct at Rs 2,000 crore. At Rs 100-300 crore, they destroy the relationship capital and creative flexibility that was your actual edge. The vendor who used to call you first now gets an RFQ email." },
+      { label: "We have not done a structured handover of vendor knowledge. The new person is figuring it out on their own.", score: 0, gap: "Zero procurement knowledge transfer", impl: "Your new procurement head is rebuilding from scratch what you spent 15 years learning. Which vendor bends when. Who responds to payment speed versus volume. Where the real alternatives are. Every month they spend discovering this is a month of suboptimal terms. And some of this knowledge they will never discover because the vendor will not volunteer it to someone they do not know yet." }
+    ]
+  },
+  {
+    id: 4,
+    text: "Your vendor raises prices 8%. Your procurement team responds. What do they actually negotiate on?",
+    hint: "Think about the last real price increase you faced.",
+    options: [
+      { label: "They counter with a package: we will accept 4% if you give us 10-day payment, priority allocation during shortages, and lock this rate for 12 months.", score: 3, gap: null, impl: null },
+      { label: "They negotiate the percentage down. Maybe settle at 5-6%. Standard back and forth.", score: 2, gap: null, impl: null },
+      { label: "They push back on the number but accept the increase with minor adjustment. Nothing else changes.", score: 1, gap: "Single-axis negotiation on every deal", impl: "When your team only negotiates on price, they are playing the weakest hand at the table. The vendor expects price pushback and has already built margin for it. The real value sits in what nobody asks for: rate locks, priority during shortages, payment flexibility, minimum order reduction, consignment terms. A 6% price increase accepted with a 12-month rate lock and priority allocation is a better deal than a 4% increase with no commitments." },
+      { label: "They mostly accept it after checking that competitors face the same increase. The logic is: if the market moved, we have to follow.", score: 0, gap: "Market-follows mentality replacing negotiation", impl: "The fact that everyone faces the same increase does not mean everyone accepts the same terms. Your competitor might be trading faster payment for a lower increase. Another might be locking rates for 18 months. Accepting market price without exploring what is tradeable means you are subsidising your vendor every time the market moves. The increase is real. Your response to it is a choice." }
+    ]
+  },
+  {
+    id: 5,
+    text: "One question: what does your second-best supplier for each critical input charge, right now, today?",
+    hint: "Not what they quoted 18 months ago. What they would charge if you called today.",
+    options: [
+      { label: "We know. We get updated quotes from alternatives quarterly, even when we are not planning to switch.", score: 3, gap: null, impl: null },
+      { label: "We have a rough idea from the last time we checked, probably 12-18 months ago.", score: 2, gap: null, impl: null },
+      { label: "We know who the alternatives are but have not asked for current pricing.", score: 1, gap: "Stale BATNA that vendors can see through", impl: "Your best alternative to a negotiated agreement is only as strong as its recency. A quote from 18 months ago is not leverage. It is a bluff your vendor has already called internally. They know you have not spoken to the alternative recently because if you had, your purchasing pattern would have shifted. Current quotes from live alternatives change the entire dynamic." },
+      { label: "For some inputs, we genuinely do not have a qualified second supplier.", score: 0, gap: "No qualified alternative for critical inputs", impl: "If you cannot name a qualified alternative supplier with current pricing for your top 5 inputs, you are not in a negotiation with your current vendor. You are in a dependency. The vendor knows this better than you do. Every price increase, every term change, every service slip happens because the cost of losing you is lower than the cost of you leaving. That math only changes when a real alternative exists." }
+    ]
+  },
+  {
+    id: 6,
+    text: "If an acquirer or PE firm audited your procurement function tomorrow, what would they find?",
+    hint: "Think like an outsider looking at your vendor contracts, terms history, and process documentation.",
+    options: [
+      { label: "Documented vendor strategy, terms benchmarking history, negotiation playbooks, and clear procurement authority matrix. They would be impressed.", score: 3, gap: null, impl: null },
+      { label: "Contracts and basic records exist, but the real procurement intelligence is in people, not systems.", score: 2, gap: null, impl: null },
+      { label: "They would find a functioning purchasing department but no evidence of strategic procurement capability.", score: 1, gap: "Procurement has no institutional value", impl: "When a PE firm evaluates your business, procurement capability directly affects valuation. A company where vendor terms, negotiation history, and supplier intelligence are documented commands a premium. A company where all of this lives in the founder or one key person gets discounted. Your procurement edge is a business asset only if it can survive without you." },
+      { label: "Honestly, they would find vendor invoices and purchase orders. Not much else.", score: 0, gap: "Procurement is transactional, not strategic", impl: "A purchasing department that processes orders is a cost centre. A procurement function that captures margin is a value driver. The difference between the two is documentation, benchmarking, vendor intelligence, and negotiation capability that exists independent of any single person. Right now, an acquirer looking at your business sees the first. Building the second is a 90-day project that directly impacts enterprise value." }
+    ]
+  }
+];
+
+var state = { answers: {}, lead: {} };
+var TOTAL_Q = QUESTIONS.length;
+var MAX_SCORE = TOTAL_Q * 3;
+
+function updateCounter() {
+  var phone = document.getElementById('lPhone');
+  var counter = document.getElementById('phoneCount');
+  var digits = phone.value.replace(/\D/g, '');
+  phone.value = digits;
+  counter.textContent = digits.length + '/10';
+}
+
+function init() {
+  var body = document.getElementById('q-body');
+  body.innerHTML = '';
+  QUESTIONS.forEach(function(q) {
+    var block = document.createElement('div');
+    block.className = 'q-block';
+    block.id = 'q-block-' + q.id;
+    block.innerHTML =
+      '<div class="q-head">' +
+        '<div class="q-num-col">' + q.id + '</div>' +
+        '<div class="q-text-col">' +
+          '<div class="q-text">' + q.text + '</div>' +
+          '<div class="q-hint">' + q.hint + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="q-options">' +
+        q.options.map(function(o, i) {
+          return '<div class="q-opt" onclick="selectAnswer(' + q.id + ',' + i + ')" id="opt-' + q.id + '-' + i + '">' +
+            '<div class="q-radio"><div class="q-radio-dot"></div></div>' +
+            '<div class="q-opt-body"><div class="q-opt-label">' + o.label + '</div></div>' +
+          '</div>';
+        }).join('') +
+      '</div>';
+    body.appendChild(block);
+  });
+}
+
+function selectAnswer(qId, optIdx) {
+  state.answers[qId] = optIdx;
+  QUESTIONS.find(function(q) { return q.id === qId; }).options.forEach(function(_, i) {
+    document.getElementById('opt-' + qId + '-' + i).classList.toggle('selected', i === optIdx);
+  });
+  var answered = Object.keys(state.answers).length;
+  document.getElementById('sp-fill').style.width = (answered / TOTAL_Q * 100) + '%';
+  document.getElementById('sp-count').textContent = answered + ' / ' + TOTAL_Q;
+  var btn = document.getElementById('btn-result');
+  if (answered === TOTAL_Q) { btn.style.opacity = '1'; btn.style.pointerEvents = 'auto'; }
+}
+
+function validateLead() {
+  var valid = true;
+  var name = document.getElementById('lName');
+  var email = document.getElementById('lEmail');
+  var phone = document.getElementById('lPhone');
+
+  [name, email, phone].forEach(function(el) { el.classList.remove('err'); });
+  ['lName-err','lEmail-err','lPhone-err'].forEach(function(id) { document.getElementById(id).classList.remove('show'); });
+
+  if (!name.value.trim()) { name.classList.add('err'); document.getElementById('lName-err').classList.add('show'); valid = false; }
+  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRe.test(email.value.trim())) { email.classList.add('err'); document.getElementById('lEmail-err').classList.add('show'); valid = false; }
+  var phoneRe = /^[6-9]\d{9}$/;
+  if (!phoneRe.test(phone.value.trim())) { phone.classList.add('err'); document.getElementById('lPhone-err').classList.add('show'); valid = false; }
+
+  if (valid) {
+    state.lead = { name: name.value.trim(), email: email.value.trim(), phone: phone.value.trim() };
+    goTo('questions');
+  }
+}
+
+function buildAndShow() { buildResult(); goTo('result'); submitToSheet(); }
+
+function submitToSheet() {
+  var banner = document.getElementById('submit-banner');
+  var msg = document.getElementById('submit-msg');
+  var spinner = document.getElementById('submit-spinner');
+  banner.className = 'submit-banner submitting';
+  spinner.style.display = 'block';
+  msg.textContent = 'Saving your results...';
+  var aL = {}; var aS = {}; var gaps = [];
+  QUESTIONS.forEach(function(q) {
+    var opt = q.options[state.answers[q.id]];
+    aL['Q' + q.id + '_Answer'] = opt.label;
+    aS['Q' + q.id + '_Score'] = opt.score;
+    if (opt.gap) gaps.push(opt.gap);
+  });
+  var total = 0;
+  QUESTIONS.forEach(function(q) { total += q.options[state.answers[q.id]].score; });
+  var pct = Math.round((total / MAX_SCORE) * 100);
+  var lvl = total >= 16 ? 'Procurement Edge Intact' : total >= 11 ? 'Edge Partially Transferred' : total >= 6 ? 'Edge Eroding Silently' : 'Critical Procurement Gap';
+  var p = { Timestamp: new Date().toISOString(), Name: state.lead.name, Email: state.lead.email, Phone: state.lead.phone, Total_Score: total, Max_Score: MAX_SCORE, Score_Pct: pct, Edge_Level: lvl, Gaps_Count: gaps.length, Gaps_Identified: gaps.join(' | ') };
+  for (var k in aL) p[k] = aL[k];
+  for (var k in aS) p[k] = aS[k];
+  fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) })
+    .then(function() { banner.className = 'submit-banner success'; spinner.style.display = 'none'; msg.textContent = 'Results saved successfully.'; setTimeout(function() { banner.style.display = 'none'; }, 4000); })
+    .catch(function() { banner.className = 'submit-banner error'; spinner.style.display = 'none'; msg.textContent = 'Could not save results. Please check your connection.'; });
+}
+
+function buildResult() {
+  var total = 0;
+  var gaps = [];
+
+  QUESTIONS.forEach(function(q) {
+    var opt = q.options[state.answers[q.id]];
+    total += opt.score;
+    if (opt.gap) gaps.push({ q: 'Question ' + q.id, text: opt.gap, impl: opt.impl });
+  });
+
+  var pct = Math.round((total / MAX_SCORE) * 100);
+  var firstName = state.lead.name ? state.lead.name.split(' ')[0] : 'Founder';
+
+  var level, verdict, barCls, assessment;
+
+  if (total >= 16) {
+    level = 'Procurement Edge Intact';
+    verdict = 'Your negotiation advantage is built into the system, not dependent on one person.';
+    barCls = 'bar-green';
+    assessment = firstName + ', your procurement function shows genuine institutional capability. Vendor intelligence is documented, alternatives are current, your team can negotiate multi-dimensionally, and time-sensitive opportunities do not slip through. This is rare at your scale. The next frontier: run a formal procurement audit against industry benchmarks. You may be performing well against your own history but still leaving value on the table relative to best-in-class peers. That delta, at your revenue scale, is significant.';
+  } else if (total >= 11) {
+    level = 'Edge Partially Transferred';
+    verdict = 'Some of your advantage is institutional. The highest-value parts still depend on you.';
+    barCls = 'bar-amber';
+    assessment = firstName + ', your procurement function works for routine purchases but breaks down where value is highest: time-sensitive opportunities, multi-dimensional trades, and competitive intelligence. The gaps below are not operational inconveniences. They are margin leaks. At your scale, each gap typically costs 0.3-0.5% of annual procurement spend. Combined, the total erosion is likely 1-2%. Fixable within one quarter. But compounding every quarter you wait.';
+  } else if (total >= 6) {
+    level = 'Edge Eroding Silently';
+    verdict = 'Your vendors are getting a better deal from your growth than you are.';
+    barCls = 'bar-red';
+    assessment = firstName + ', this checklist reveals that your procurement function is operating well below the capability that existed when you were personally involved. Your vendors have recalibrated their terms to reflect your slower decision speed, weaker alternatives, and single-dimension negotiation. The erosion is invisible in any single quarter but significant over 2-3 years. The gaps below are specific and each one is independently fixable. Start with the one that made you most uncomfortable.';
+  } else {
+    level = 'Critical Procurement Gap';
+    verdict = 'Your procurement edge did not survive your growth. It needs to be rebuilt.';
+    barCls = 'bar-red';
+    assessment = firstName + ', across all six dimensions, this checklist shows a procurement operation that has lost the advantages that made the business competitive at an earlier stage. Vendor intelligence is absent, alternatives are not qualified, negotiation is single-dimensional, and there is no institutional capability that survives personnel change. This is not a team problem. It is a design problem. The founder edge was never documented or transferred. It was simply replaced by a process that optimises for compliance rather than value capture. Rebuilding this is a 90-day project with measurable ROI within the first quarter.';
+  }
+
+  var html =
+    '<div class="rep-header">' +
+      '<div class="rep-label">Procurement Edge Checklist &middot; ' + firstName + '</div>' +
+      '<div class="rep-title">' + verdict + '</div>' +
+      '<div class="rep-stats">' +
+        '<div class="rep-stat"><div class="rep-stat-num">' + total + '<span class="rep-stat-den">/' + MAX_SCORE + '</span></div><div class="rep-stat-lbl">Score</div></div>' +
+        '<div class="rep-stat"><div class="rep-stat-num">' + gaps.length + '</div><div class="rep-stat-lbl">Gaps Found</div></div>' +
+        '<div class="rep-stat"><div class="rep-stat-num">' + pct + '<span class="rep-stat-den">%</span></div><div class="rep-stat-lbl">Edge Retained</div></div>' +
+      '</div>' +
+      '<div><div class="rep-level">' + level + '</div></div>' +
+      '<div class="rep-bar-track"><div class="rep-bar-fill ' + barCls + '" id="main-bar" style="width:0%" data-pct="' + pct + '"></div></div>' +
+    '</div>';
+
+  html += '<div class="section-title">Your Personalised Assessment</div>';
+  html += '<div class="assessment-box"><p>' + assessment + '</p></div>';
+
+  if (gaps.length > 0) {
+    html += '<div class="section-title">Where Your Edge Is Leaking</div>';
+    gaps.forEach(function(g) {
+      html +=
+        '<div class="gap-item">' +
+          '<div class="gap-q">' + g.q + '</div>' +
+          '<div class="gap-text">' + g.text + '</div>' +
+          '<div class="gap-impl">' + g.impl + '</div>' +
+        '</div>';
+    });
+
+    var actions = {
+      'No competitive procurement intelligence': 'Build an informal intelligence channel this month. Ask your sales team what they hear about competitor pricing. Ask your logistics partners who else they service. Have one honest conversation with a vendor you trust about where your terms sit relative to the market. You do not need a formal benchmarking exercise. You need one data point that tells you whether you are paying more than you should.',
+      'Loyalty mistaken for leverage': 'Pick your longest-standing vendor. Request a formal terms review meeting this quarter. Bring a current alternative quote. Not as a threat. As information. Say: we want to stay, but we need to make sure our terms reflect a competitive partnership. The vendor will either sharpen terms or confirm you are already competitive. Either answer is valuable.',
+      'Decision speed is slower than deal speed': 'Define a standing procurement authority: your procurement lead or CFO can commit up to a specific amount for time-sensitive opportunities without additional approval. Define the ceiling, the criteria, and the reporting requirement. This takes one meeting to establish and immediately unlocks deals your competitors are currently capturing.',
+      'No mechanism to capture time-sensitive deals': 'Create a simple rule: any vendor offer with an expiry under 72 hours gets escalated immediately to a named decision-maker who can commit. Define who that person is for weekdays and weekends. Communicate this to your top 10 vendors. Tell them you can respond to short-window opportunities. Watch what they start offering you.',
+      'Corporate playbook replacing founder playbook': 'Before your procurement head redesigns anything, spend 3 sessions documenting what works today. Which vendors respond to which trades. What seasonal patterns exist. Which relationships are personal and need careful transition. This is the briefing document your new hire should have received on day one. Build it now before the institutional memory fades further.',
+      'Zero procurement knowledge transfer': 'Block 4 hours this week. Sit with your most experienced commercial person and document the top 10 vendor relationships: who they are, what they care about, when they are flexible, what trades have worked, and what would make them walk. This document is worth more than any procurement policy manual.',
+      'Single-axis negotiation on every deal': 'For your next vendor negotiation, prepare a one-page negotiation map with 5 columns: price, payment terms, rate lock period, priority allocation, and minimum order flexibility. Before discussing price, ask the vendor which two non-price dimensions they value most. You will be surprised how many vendors prefer payment speed or commitment certainty over a lower price.',
+      'Market-follows mentality replacing negotiation': 'Next time a vendor announces a price increase, do not ask whether the market justifies it. Ask: what can we trade for it? If we accept 5% instead of 8%, can you lock this rate for 18 months? If we pay in 7 days, can you hold at 4%? The increase may be real. But the terms around it are entirely negotiable. Your competitors are already having this conversation.',
+      'Stale BATNA that vendors can see through': 'This week: call your second-best supplier for your top 3 inputs and request a current quote. You do not need to switch. You need a number that is less than 90 days old. That number changes your next negotiation with your primary vendor. It is the single highest-ROI procurement action available to you right now.',
+      'No qualified alternative for critical inputs': 'Identify your top 3 single-source inputs. For each one, begin qualifying one alternative supplier this quarter. Visit their facility if needed. Get samples tested. Establish credit terms. The goal is not to switch. The goal is to have a credible option that your current vendor knows exists. That alone changes pricing dynamics.',
+      'Procurement has no institutional value': 'Start a procurement log this week. Every negotiation, every term change, every vendor intelligence insight goes into one document. In 90 days, this becomes your procurement playbook. In 12 months, it becomes a business asset that any acquirer or successor can inherit. The difference between a Rs 100 crore company with this document and one without it is measurable in valuation.',
+      'Procurement is transactional, not strategic': 'The transformation from purchasing to procurement starts with one change: make vendor terms a standing item in your monthly management review. Not just what you spent. What terms you got. How they compare to last quarter. Where alternatives exist. When this becomes a management conversation instead of a back-office function, the procurement edge rebuilds itself.'
+    };
+
+    html += '<div class="section-title" style="margin-top:24px;">Where to Start</div>';
+    gaps.forEach(function(g, i) {
+      if (actions[g.text]) {
+        html +=
+          '<div class="rec-card">' +
+            '<div class="rec-num">Priority ' + (i+1) + '</div>' +
+            '<div class="rec-text">' + actions[g.text] + '</div>' +
+          '</div>';
+      }
+    });
+  } else {
+    html += '<div style="padding:20px;background:var(--white);border:1px solid var(--lgray);border-left:4px solid var(--green);border-radius:4px;font-size:14px;color:var(--green);font-weight:600;line-height:1.6;">Strong procurement edge across all six dimensions. Your next step: formal benchmark against industry peers and stress-test whether your edge survives a leadership transition in procurement.</div>';
+  }
+
+  html +=
+    '<div class="cta-box">' +
+      '<div class="cta-box-title">Your procurement edge is specific. So is the fix.</div>' +
+      '<div class="cta-box-desc">If this checklist surfaced gaps you recognise, we work with businesses in the 50-500 Cr range to build the vendor intelligence, negotiation playbooks, and procurement systems that preserve the founder edge at scale.</div>' +
+      '<div class="cta-email">INTERNALAUDIT.MKM@GMAIL.COM</div>' +
+    '</div>';
+
+  document.getElementById('result-content').innerHTML = html;
+
+  requestAnimationFrame(function() {
+    setTimeout(function() {
+      var bar = document.getElementById('main-bar');
+      if (bar) bar.style.width = bar.dataset.pct + '%';
+    }, 200);
+  });
+}
+
+function goTo(screen) {
+  var screens = document.querySelectorAll('.screen.active');
+  for (var i = 0; i < screens.length; i++) screens[i].classList.remove('active');
+  document.getElementById('screen-' + screen).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+init();
+
+function openSettings() {
+  var saved = localStorage.getItem('mkm_script_url') || '';
+  document.getElementById('scriptUrl').value = saved;
+  document.getElementById('settings-status').textContent = '';
+  document.getElementById('settings-overlay').classList.add('open');
+}
+function closeSettings() {
+  document.getElementById('settings-overlay').classList.remove('open');
+}
+function saveSettings() {
+  var url = document.getElementById('scriptUrl').value.trim();
+  var status = document.getElementById('settings-status');
+  if (!url) { status.className = 'settings-status err'; status.textContent = 'Please paste a URL before saving.'; return; }
+  if (!url.startsWith('https://script.google.com/macros/s/')) { status.className = 'settings-status err'; status.textContent = 'That does not look like a valid Apps Script URL. It should start with https://script.google.com/macros/s/'; return; }
+  localStorage.setItem('mkm_script_url', url);
+  APPS_SCRIPT_URL = url;
+  status.className = 'settings-status ok';
+  status.textContent = 'URL saved. Responses will now be logged to your Google Sheet.';
+  setTimeout(closeSettings, 1800);
+}
+</script>
+</body>
+</html>
